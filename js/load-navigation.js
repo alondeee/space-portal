@@ -278,7 +278,7 @@ function loadScript(src) {
 
 async function loadMusicPlayer() {
   try {
-    const response = await fetch("/components/music-player.html");
+    const response = await fetch("/space-portal/components/music-player.html");
     if (!response.ok) {
       console.log("Music player HTML not found (optional)");
       return;
