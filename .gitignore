@@ -68,3 +68,4 @@ __MACOSX/
 # === LARGE FILES ===
 # Add specific large files here
 # textures/very-large-file.jpg
+extra-data/

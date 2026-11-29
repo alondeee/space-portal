@@ -89,16 +89,6 @@ function initMusicPlayer() {
       }
     });
   }
-  //Old Code (Auto-play on user interaction)
-  // if (localStorage.getItem("musicPlaying") === "true") {
-  //   document.body.addEventListener(
-  //     "click",
-  //     function startMusicOnce() {
-  //       audio.play().catch(() => console.log("Auto-play blocked"));
-  //     },
-  //     { once: true },
-  //   );
-  // }
 
   audio.addEventListener("ended", function () {
     currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
@@ -119,10 +109,6 @@ function initMusicPlayer() {
       { once: true },
     );
   }
-
-  // window.addEventListener("beforeunload", function () {
-  //   localStorage.setItem("musicTime", audio.currentTime);
-  // });
 
   console.log("✓ Music player ready");
 }
