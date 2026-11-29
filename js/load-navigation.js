@@ -44,7 +44,7 @@ async function loadNavigation() {
     }
 
     console.log(`🔍 Fetching: /components/footer.html`);
-    const footerResponse = await fetch(`/components/footer.html`);
+    const footerResponse = await fetch(`/space-portal/components/footer.html`);
 
     if (!footerResponse.ok) {
       const absoluteFooter = await fetch("/space-portal/components/footer.html");
@@ -235,7 +235,7 @@ function highlightCurrentPage() {
 
 async function loadMusicPlayer() {
   try {
-    const response = await fetch("/music-player.html");
+    const response = await fetch("/space-portal/components/music-player.html");
     if (!response.ok) {
       return;
     }
