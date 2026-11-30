@@ -1,5 +1,9 @@
 let universeData = [];
 
+function formatCatalogId(rawId) {
+  return rawId.replace(/^([A-Za-z]+)(\d+)/, "$1 $2");
+}
+
 fetch("/space-portal/assets/data/NGC-IC-M-essentials.json")
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -32,9 +36,10 @@ function initSearch(retries = 0) {
       return;
     }
 
-    const matches = universeData
-      .filter((item) => {
-        const idMatch = item.id && item.id.toLowerCase().includes(query);
+    const compactQuery = query.replace(/\s+/g, "");
+
+    const matches = universeData.filter((item) => {
+        const idMatch = item.id && item.id.toLowerCase().includes(compactQuery);
         const nameMatch = item.name && item.name.toLowerCase().includes(query);
         return idMatch || nameMatch;
       })
@@ -45,7 +50,8 @@ function initSearch(retries = 0) {
       matches.forEach((item) => {
         const div = document.createElement("div");
         div.className = "search-result-item";
-        const label = item.name ? `${item.id}: ${item.name}` : item.id;
+        const formattedId = formatCatalogId(item.id);
+        const label = item.name ? `${formattedId}: ${item.name}` : formattedId;
 
         div.innerHTML = `<a href="/space-portal/components/details.html?id=${encodeURIComponent(item.id)}">${label} <span>(${item.type || "Object"})</span></a>`;
         resultsContainer.appendChild(div);
