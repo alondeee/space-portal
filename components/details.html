@@ -54,7 +54,7 @@
 
       // Note: The NGC-IC-M-essentials.json file contains M, NGC, IC, Sh, LDN, C
       // Missing HCG, PGC, UGC, B
-      fetch('../data/NGC-IC-M-essentials.json')
+      fetch('/space-portal/assets/data/NGC-IC-M-essentials.json')
         .then(response => response.json())
         .then(data => {
           if (item) {
