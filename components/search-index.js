@@ -10,7 +10,12 @@ fetch("/space-portal/assets/data/NGC-IC-M-essentials.json")
     return response.json();
   })
   .then((data) => {
-    universeData = data;
+    universeData = data.sort((a, b) =>
+      (a.id || "").localeCompare(b.id || "", undefined, {
+        numeric: true,
+        sensitivity: "base",
+      })
+    );
   })
   .catch((err) => console.error("Could not load database:", err));
 
@@ -23,9 +28,10 @@ function initSearch(retries = 0) {
     if (retries < 30) {
       setTimeout(() => initSearch(retries + 1), 100);
     }
-    setTimeout(initSearch, 100);
     return;
   }
+
+  let currentMatches = [];
 
   searchInput.addEventListener("input", (e) => {
     const query = e.target.value.trim().toLowerCase();
@@ -38,16 +44,23 @@ function initSearch(retries = 0) {
 
     const compactQuery = query.replace(/\s+/g, "");
 
-    const matches = universeData.filter((item) => {
-        const idMatch = item.id && item.id.toLowerCase().includes(compactQuery);
-        const nameMatch = item.name && item.name.toLowerCase().includes(query);
-        return idMatch || nameMatch;
-      })
-      .slice(0, 10);
+    const startsWithMatches = universeData.filter(
+      (item) => item.id && item.id.toLowerCase().startsWith(compactQuery),
+    );
 
-    if (matches.length > 0) {
+    const otherMatches = universeData.filter((item) => {
+      if (item.id && item.id.toLowerCase().startsWith(compactQuery))
+        return false;
+      const idMatch = item.id && item.id.toLowerCase().includes(compactQuery);
+      const nameMatch = item.name && item.name.toLowerCase().includes(query);
+      return idMatch || nameMatch;
+    });
+
+    currentMatches = [...startsWithMatches, ...otherMatches].slice(0, 10);
+
+    if (currentMatches.length > 0) {
       resultsContainer.style.display = "block";
-      matches.forEach((item) => {
+      currentMatches.forEach((item) => {
         const div = document.createElement("div");
         div.className = "search-result-item";
         const formattedId = formatCatalogId(item.id);
@@ -78,4 +91,4 @@ function initSearch(retries = 0) {
   });
 }
 
-document.addEventListener("DOMContentLoaded", initSearch);
+document.addEventListener("DOMContentLoaded", () => initSearch());
