@@ -1736,3 +1736,12 @@ body.in-fullscreen .dropdown-content::before {
 .astro-table .highlight-row {
   background-color: rgba(0, 255, 247, 0.06);
 }
+
+/* Search container for Index */
+.search-container-section1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 100px;
+  transition: all 0.3s ease;
+}
