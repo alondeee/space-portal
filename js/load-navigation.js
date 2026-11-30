@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function fixNavigationLinks() {
-  const basePath = "/space-portal/"; // Your base folder
+  const basePath = "/space-portal/";
   const links = document.querySelectorAll(
     '.site-nav a[href^="/"]:not([href^="/space-portal/"])',
   );
@@ -20,12 +20,12 @@ function fixNavigationLinks() {
 
 async function loadNavigation() {
   try {
-    console.log("📁 Current location:", window.location.pathname);
-    console.log("📁 Root path:", window.location.origin);
+    console.log("Current location:", window.location.pathname);
+    console.log("Root path:", window.location.origin);
 
-    console.log(`🔍 Fetching: /components/navigation.html`);
+    console.log(`Fetching: /components/navigation.html`);
     const navResponse = await fetch(`/space-portal/components/navigation.html`);
-    console.log("📊 navigation.html status:", navResponse.status);
+    console.log("navigation.html status:", navResponse.status);
 
     if (!navResponse.ok) {
       console.log("💡 Trying absolute path...");
@@ -33,17 +33,17 @@ async function loadNavigation() {
       if (absoluteResponse.ok) {
         const navHtml = await absoluteResponse.text();
         document.body.insertAdjacentHTML("afterbegin", navHtml);
-        console.log("✅ Navigation loaded from absolute path");
+        console.log("Navigation loaded from absolute path");
       } else {
         throw new Error("navigation.html not found");
       }
     } else {
       const navHtml = await navResponse.text();
       document.body.insertAdjacentHTML("afterbegin", navHtml);
-      console.log("✅ Navigation loaded from:", `/space-portal/components/navigation.html`);
+      console.log("Navigation loaded from:", `/space-portal/components/navigation.html`);
     }
 
-    console.log(`🔍 Fetching: /components/footer.html`);
+    console.log(`Fetching: /components/footer.html`);
     const footerResponse = await fetch(`/space-portal/components/footer.html`);
 
     if (!footerResponse.ok) {
@@ -51,12 +51,12 @@ async function loadNavigation() {
       if (absoluteFooter.ok) {
         const footerHtml = await absoluteFooter.text();
         document.body.insertAdjacentHTML("beforeend", footerHtml);
-        console.log("✅ Footer loaded from absolute path");
+        console.log("Footer loaded from absolute path");
       }
     } else {
       const footerHtml = await footerResponse.text();
       document.body.insertAdjacentHTML("beforeend", footerHtml);
-      console.log("✅ Footer loaded from:", `/components/footer.html`);
+      console.log("Footer loaded from:", `/components/footer.html`);
     }
 
     // Fix the links
@@ -68,13 +68,13 @@ async function loadNavigation() {
   } catch (error) {
     console.error("❌ Navigation loading error:", error);
 
-    document.body.insertAdjacentHTML(
-      "afterbegin",
-      '<nav style="background: #0a0e17; padding: 1rem;">' +
-        '<a href="../index.html" style="color: #00fff7; margin-right: 1rem;">Home</a>' +
-        '<a href="../constellation/" style="color: #00fff7; margin-right: 1rem;">Constellations</a>' +
-        "</nav>",
-    );
+    // document.body.insertAdjacentHTML(
+    //   "afterbegin",
+    //   '<nav style="background: #0a0e17; padding: 1rem;">' +
+    //     '<a href="../index.html" style="color: #00fff7; margin-right: 1rem;">Home</a>' +
+    //     '<a href="../constellation/" style="color: #00fff7; margin-right: 1rem;">Constellations</a>' +
+    //     "</nav>",
+    // );
   }
 }
 
