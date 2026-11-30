@@ -127,7 +127,7 @@ header {
   align-items: center;
   text-align: center;
   padding: 0 5%;
-  background: url(../images/categories/Galaxies/Sombrero.jpg) center/cover;
+  background: url(/space-portal/images/artemis-II.jpg) center/cover;
   position: relative;
   color: lightgreen;
 }
