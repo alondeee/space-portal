@@ -66,15 +66,7 @@ async function loadNavigation() {
     initDropdowns();
     highlightCurrentPage();
   } catch (error) {
-    console.error("❌ Navigation loading error:", error);
-
-    // document.body.insertAdjacentHTML(
-    //   "afterbegin",
-    //   '<nav style="background: #0a0e17; padding: 1rem;">' +
-    //     '<a href="../index.html" style="color: #00fff7; margin-right: 1rem;">Home</a>' +
-    //     '<a href="../constellation/" style="color: #00fff7; margin-right: 1rem;">Constellations</a>' +
-    //     "</nav>",
-    // );
+    console.error("Navigation loading error:", error);
   }
 }
 
@@ -133,9 +125,9 @@ function initMenu() {
 function initDropdowns() {
   const dropdowns = document.querySelectorAll(".nav-item.dropdown");
 
-  if (dropdowns.length === 0) {
-    return;
-  }
+  // if (dropdowns.length === 0) {
+  //   return;
+  // }
 
   dropdowns.forEach((dropdown) => {
     const toggle = dropdown.querySelector(".dropdown-toggle");
