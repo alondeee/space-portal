@@ -63,34 +63,34 @@
 
     <section class="section1">
       <div class="search-container-section1">
-        <input type="search" id="site-search" placeholder="Search Any Astronomical Objects"
-          aria-label="Search the site" />
-        <button id="search-button" class="search-btn">
-          <i class="fas fa-search"></i>
-        </button>
-        <div id="search-results" class="search-results"></div>
+        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+        <input type="text" id="hero-search"
+          placeholder="Search 7,840+ NGC, IC & Messier objects (e.g., M31, NGC 1976)..."
+          aria-label="Search astronomical catalogs" autocomplete="off" />
+        <div id="hero-search-results" class="hero-dropdown"></div>
       </div>
 
+
       <div class="preview-con">
-        <div class="preview-box">
-          <h3>Catalogs we have:</h3>
-          <ul>
-            <li>New General Catalog and Index Catalog (from OpenNGC project)</li>
-            <li>Messier Catalog</li>
-            <li>Caldwell Catalog</li>
-            <li>Barnard Catalog and Lyon's Dark Nebulae Catalogs</li>
-          </ul>
-        </div>
-        <div class="preview-box">
-          <h3>Catalogs we plan to add:</h3>
-          <ul>
-            <li>Uppsala General Catalog and Principal Galaxies Catalog</li>
-            <li>Barnard's Catalog</li>
-            <li>Hickson Compact Groups & White, Bliton, and Bhavsar's Catalog (WBL)</li>
-            <li>Abell's Galaxy Cluster catalog and Supplementary Catalog</li>
-            <li>Stars above magnitude 10 (Considering)</li>
-          </ul>
-        </div>
+        <h3>Catalogs we have:</h3>
+        <div class="preview-box"></div>
+        <ul class="subtitle">
+          <li>New General Catalog and Index Catalog (from OpenNGC project)</li>
+          <li>Messier Catalog</li>
+          <li>Caldwell Catalog</li>
+          <li>Barnard Catalog and Lyon's Dark Nebulae Catalogs</li>
+        </ul>
+      </div>
+      <h3>Catalogs we plan to add:</h3>
+      <div class="preview-box">
+        <ul class="subtitle">
+          <li>Uppsala General Catalog and Principal Galaxies Catalog</li>
+          <li>Barnard's Catalog</li>
+          <li>Hickson Compact Groups & White, Bliton, and Bhavsar's Catalog (WBL)</li>
+          <li>Abell's Galaxy Cluster catalog and Supplementary Catalog</li>
+          <li>Stars above magnitude 10 (Considering)</li>
+        </ul>
+      </div>
       </div>
 
       <!-- <a href="/space-portal/about.html">About Us</a> -->
