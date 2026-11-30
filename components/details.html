@@ -57,9 +57,6 @@
       fetch('../data/NGC-IC-M-essentials.json')
         .then(response => response.json())
         .then(data => {
-          const imgElement = document.getElementById("obj-image");
-          const item = data.find(obj => obj.id === targetId);
-
           if (item) {
             document.title = `${item.id} - ${item.type || 'Object Details'}`;
             document.getElementById("obj-id").textContent = item.id;
@@ -68,10 +65,7 @@
             document.getElementById("obj-constellation").textContent = item.constellation;
             document.getElementById("obj-ra").textContent = item.ra;
             document.getElementById("obj-dec").textContent = item.dec;
-            imgElement.src = `../${item.image}`;
-            imgElement.alt = item.name || item.id;
-            imgElement.style.display = "block";
-          } else {
+            } else {
             document.getElementById("obj-id").textContent = "Object Not Found";
             imgElement.style.display = "none";
           }

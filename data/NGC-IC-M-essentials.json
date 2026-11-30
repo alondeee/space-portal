@@ -1,6 +1,6 @@
 [
   {
-    "id": "SH2-1",
+    "id": "SH 2-1",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 15.980889,
@@ -8,7 +8,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-2",
+    "id": "SH 2-2",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.0685,
@@ -16,7 +16,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-3",
+    "id": "SH 2-3",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.229167,
@@ -24,7 +24,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-4",
+    "id": "SH 2-4",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.330222,
@@ -32,7 +32,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-5",
+    "id": "SH 2-5",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.334306,
@@ -40,7 +40,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-6",
+    "id": "SH 2-6",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.251139,
@@ -48,7 +48,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-7",
+    "id": "SH 2-7",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 16.0055,
@@ -56,7 +56,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-8",
+    "id": "SH 2-8",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.356889,
@@ -64,7 +64,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-9",
+    "id": "SH 2-9",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 16.353028,
@@ -72,7 +72,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-10",
+    "id": "SH 2-10",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.316667,
@@ -80,7 +80,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-11",
+    "id": "SH 2-11",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.441944,
@@ -88,7 +88,7 @@
     "constellation": "Scorpius"
   },
   {
-    "id": "SH2-12",
+    "id": "SH 2-12",
     "catalog": "Sharpless",
     "type": "Emission Nebula",
     "ra": 17.598944,
@@ -91446,7 +91446,7 @@
     "const": "Cnc"
   },
   {
-    "id": "IC2274",
+    "id": "IC 2274",
     "name": null,
     "catalog": "IC",
     "type": null,
@@ -91456,7 +91456,7 @@
     "const": "Cnc"
   },
   {
-    "id": "IC2362",
+    "id": "IC 2362",
     "name": null,
     "catalog": "IC",
     "type": "Double star",
@@ -91466,7 +91466,7 @@
     "const": "Cnc"
   },
   {
-    "id": "IC2403",
+    "id": "IC 2403",
     "name": null,
     "catalog": "IC",
     "type": "Galaxy",
@@ -91493,7 +91493,7 @@
     "ra": 138.53679166666666,
     "dec": 73.41736111111112,
     "mag": null,
-    "const": "Cam"
+    "const": "Camelopardalis"
   },
   {
     "id": "IC2442",
@@ -91503,7 +91503,7 @@
     "ra": 137.52154166666665,
     "dec": 22.83833333333333,
     "mag": 15.2,
-    "const": "Cnc"
+    "const": "Cancer"
   },
   {
     "id": "IC2486",
