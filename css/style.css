@@ -1816,8 +1816,8 @@ body.in-fullscreen .dropdown-content::before {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background: rgb(0, 0, 0);
   margin: 10px 0;
-  width: 280px; /* All same width */
-  height: 350px;
+  width: 300px; /* All same width */
+  height: 400px;
   display: flex;
   border-radius: 10px;
   flex-wrap: wrap;
@@ -1825,26 +1825,4 @@ body.in-fullscreen .dropdown-content::before {
   flex-direction: column;
   transition: transform 0.2s;
   justify-content: flex-start;
-}
-
-#preview-con {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: flex-start;
-  border-radius: 4px;
-}
-
-.preview-box:hover {
-  transform: scale(1.03);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  z-index: 10;
-}
-
-.preview-box a:hover {
-  color: greenyellow;
-}
-
-.preview-box a:visited {
-  color: mistyrose;
 }
