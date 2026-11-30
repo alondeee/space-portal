@@ -40,7 +40,7 @@ function initMusicPlayer() {
       audio
         .play()
         .then(() => {
-          console.log("Music playing");
+          // console.log("Music playing");
           playBtn.style.display = "none";
           if (pauseBtn) pauseBtn.style.display = "inline-block";
           localStorage.setItem("musicPlaying", "true");
@@ -52,6 +52,7 @@ function initMusicPlayer() {
   if (pauseBtn) {
     pauseBtn.addEventListener("click", function () {
       audio.pause();
+      // console.log("Music paused");
       if (playBtn) playBtn.style.display = "inline-block";
       pauseBtn.style.display = "none";
       localStorage.setItem("musicPlaying", "false");
@@ -105,5 +106,5 @@ function initMusicPlayer() {
     );
   }
 
-  console.log("✓ Music player ready");
+  console.log("Music player ready");
 }

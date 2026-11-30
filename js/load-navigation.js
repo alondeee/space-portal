@@ -125,10 +125,6 @@ function initMenu() {
 function initDropdowns() {
   const dropdowns = document.querySelectorAll(".nav-item.dropdown");
 
-  // if (dropdowns.length === 0) {
-  //   return;
-  // }
-
   dropdowns.forEach((dropdown) => {
     const toggle = dropdown.querySelector(".dropdown-toggle");
     const content = dropdown.querySelector(".dropdown-content");
