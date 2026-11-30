@@ -1323,7 +1323,7 @@ body.in-fullscreen .dropdown-content::before {
   }
 }
 
-/* Preview Cards in the Index page */
+/* Preview Cards in the Resource and Constellation */
 .preview-box {
   border: 1px solid #484848;
   color: #00fff7;
@@ -1806,4 +1806,45 @@ body.in-fullscreen .dropdown-content::before {
 .hero-dropdown .search-result-item a:hover {
   background-color: rgba(0, 255, 247, 0.14);
   color: #00fff7;
+}
+
+/* Preview Cards in the Index page */
+.preview-box-index {
+  border: 1px solid #484848;
+  color: #00fff7;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: rgb(0, 0, 0);
+  margin: 10px 0;
+  width: 280px; /* All same width */
+  height: 350px;
+  display: flex;
+  border-radius: 10px;
+  flex-wrap: wrap;
+  align-self: center;
+  flex-direction: column;
+  transition: transform 0.2s;
+  justify-content: flex-start;
+}
+
+#preview-con {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  border-radius: 4px;
+}
+
+.preview-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.preview-box a:hover {
+  color: greenyellow;
+}
+
+.preview-box a:visited {
+  color: mistyrose;
 }
