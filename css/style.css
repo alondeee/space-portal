@@ -1743,8 +1743,8 @@ body.in-fullscreen .dropdown-content::before {
   display: flex;
   align-items: center;
   width: 90%;
-  max-width: 680px;           
-  margin: 24px auto;         
+  max-width: 680px;
+  margin: 24px auto;
   transition: all 0.3s ease;
 }
 
@@ -1761,12 +1761,15 @@ body.in-fullscreen .dropdown-content::before {
   padding: 16px 24px 16px 50px;
   font-size: 1.05rem;
   color: #ffffff;
-  background-color: #131629;    
-  border: 2px solid #00fff7;    
-  border-radius: 50px;         
+  background-color: #131629;
+  border: 2px solid #00fff7;
+  border-radius: 50px;
   outline: none;
   box-shadow: 0 0 15px rgba(0, 255, 247, 0.25);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .search-container-section1 input::placeholder {
@@ -1816,7 +1819,19 @@ body.in-fullscreen .dropdown-content::before {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background: rgb(0, 0, 0);
   width: 300px;
-  height: 400px;
+  height: 450px;
   border-radius: 10px;
   margin: 0 auto;
+  justify-content: center;
+  align-items: stretch;
+}
+
+#preview-con-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+  border-radius: 4px;
+  justify-content: center;
+  align-items: stretch;
 }
