@@ -419,6 +419,7 @@ footer {
   padding: 0.8rem 1.5rem;
   border-radius: 50px;
   font-weight: bold;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1018,6 +1019,7 @@ header .theme-toggle {
   display: flex;
   align-items: center;
   margin-left: 15px;
+  transition: all 0.3s ease;
 }
 
 #site-search {
@@ -1290,11 +1292,6 @@ body.in-fullscreen .dropdown-content::before {
     right: -100%;
   }
 
-  .menu-toggle {
-    padding: 0.5rem 1rem;
-    font-size: 0.95rem;
-  }
-
   #site-search {
     width: 120px;
     padding: 6px 10px;
@@ -1318,10 +1315,6 @@ body.in-fullscreen .dropdown-content::before {
 
   .panel-image img {
     max-height: 60vh;
-  }
-
-  .search-container {
-    margin-left: 6px;
   }
 
   .site-nav a {
@@ -1695,7 +1688,7 @@ body.in-fullscreen .dropdown-content::before {
     align-items: flex-start;
   }
 
-  #obj-id{
+  #obj-id {
     flex: auto;
   }
 
