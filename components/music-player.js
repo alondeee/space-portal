@@ -1,5 +1,5 @@
 function initMusicPlayer() {
-  console.log("Initializing music player...");
+  // console.log("Initializing music player...");
 
   const audio = document.getElementById("background-music");
   const playBtn = document.getElementById("play-music");
