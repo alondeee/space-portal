@@ -1815,13 +1815,14 @@ body.in-fullscreen .dropdown-content::before {
 .preview-box-index {
   border: 1px solid #484848;
   color: #00fff7;
-  padding: 20px;
+  padding: 20px 24px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background: rgb(0, 0, 0);
-  width: 300px;
-  height: 450px;
+  background: #000000;
+  border: 1px solid #484848;
+  max-width: 340px;
+  height: auto;
   border-radius: 10px;
-  margin: 0 auto;
+  flex: 1 1 280px;
   justify-content: center;
   align-items: stretch;
 }
@@ -1829,9 +1830,9 @@ body.in-fullscreen .dropdown-content::before {
 #preview-con-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  justify-content: flex-start;
+  gap: 24px;
+  width: 720px;
+  margin: 0 auto 40px auto;
   border-radius: 4px;
-  justify-content: center;
-  align-items: stretch;
+  padding: 0 16px;
 }
