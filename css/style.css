@@ -1654,8 +1654,7 @@ body.in-fullscreen .dropdown-content::before {
   background: rgb(0, 0, 0);
   margin: 10px 0;
   width: 280px; /* All same width */
-  height: auto; 
-  min-height: 170px;
+  height: 100px;
   display: flex;
   border-radius: 10px;
   flex-wrap: wrap;
