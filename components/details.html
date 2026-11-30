@@ -33,8 +33,8 @@
     <p><span class="obj-label"><strong>Catalog:</strong></span><span id="obj-catalog"></span></p>
     <p><span class="obj-label"><strong>Type:</strong></span><span id="obj-type"></span></p>
     <p><span class="obj-label"><strong>Constellation:</strong></span><span id="obj-constellation"></span></p>
-    <p><span class="obj-label"><strong>Right Ascension:</strong></span><span id="obj-ra"></span></p>
-    <p><span class="obj-label"><strong>Declination:</strong></span><span id="obj-dec"></span></p>
+    <p><span class="obj-label"><strong>Right Ascension (degrees):</strong></span><span id="obj-ra"></span></p>
+    <p><span class="obj-label"><strong>Declination (degrees):</strong></span><span id="obj-dec"></span></p>
   </main>
   <script src="search-index.js"></script>
   <script src="load-navigation.js"></script>
@@ -49,32 +49,7 @@
         return
       }
 
-      // Note: The NGC-IC-M-essentials.json file contains M, NGC, IC, Sh, LDN, C
-      // Missing HCG, PGC, UGC, B
-    //   fetch('/space-portal/assets/data/NGC-IC-M-essentials.json')
-    //     .then(response => response.json())
-    //     .then(data => {
-    //       if (item) {
-    //         document.title = `${item.id} - ${item.type || 'Object Details'}`;
-    //         document.getElementById("obj-id").textContent = item.id;
-    //         document.getElementById("obj-catalog").textContent = item.catalog;
-    //         document.getElementById("obj-type").textContent = item.type;
-    //         document.getElementById("obj-constellation").textContent = item.constellation;
-    //         document.getElementById("obj-ra").textContent = item.ra;
-    //         document.getElementById("obj-dec").textContent = item.dec;
-    //         } else {
-    //         document.getElementById("obj-id").textContent = "Object Not Found";
-    //         imgElement.style.display = "none";
-    //       }
-    //     })
-    //     .catch(err => {
-    //       console.error("Error loading JSON file:", err);
-    //       document.getElementById("obj-id").textContent = "Error Loading Data";
-    //     });
-    // })
-
-    const normalizedTarget = targetId.trim().toLowerCase();
-
+      const normalizedTarget = targetId.trim().toLowerCase();
       // Note: The NGC-IC-M-essentials.json file contains M, NGC, IC, Sh, LDN, C
       // Missing HCG, PGC, UGC, B
       fetch('/space-portal/assets/data/NGC-IC-M-essentials.json')
@@ -83,28 +58,38 @@
           return response.json();
         })
         .then(data => {
-          // Works whether data is an Array of objects or an Object keyed by ID
           const item = Array.isArray(data)
             ? data.find(obj => obj.id && obj.id.trim().toLowerCase() === normalizedTarget)
             : Object.values(data).find(obj => obj.id && obj.id.trim().toLowerCase() === normalizedTarget) || data[targetId];
 
+          function formatCatalogId(rawId) {
+            // Inserts a space between letters and digits (e.g., "NGC2312" -> "NGC 2312", "M31" -> "M 31")
+            return rawId.replace(/^([A-Za-z]+)(\d+)/, '$1 $2');
+          }
+
           if (item) {
-            document.title = `${item.id} - ${item.type || 'Object Details'}`;
-            document.getElementById("obj-id").textContent = item.id;
-            document.getElementById("obj-catalog").textContent = item.catalog || "N/A";
-            document.getElementById("obj-type").textContent = item.type || "N/A";
-            document.getElementById("obj-constellation").textContent = item.constellation || "N/A";
-            document.getElementById("obj-ra").textContent = item.ra || "N/A";
-            document.getElementById("obj-dec").textContent = item.dec || "N/A";
+            const displayId = formatCatalogId(item.id);
+            document.title = `${displayId} - ${item.type || 'Object Details'}`;
+            document.getElementById("obj-id").textContent = displayId;
+            document.getElementById("obj-catalog").textContent = item.catalog;
+            document.getElementById("obj-type").textContent = item.type;
+            document.getElementById("obj-constellation").textContent = item.const || item.constellation;
+            document.getElementById("obj-ra").textContent = item.ra !== undefined && !isNaN(Number(item.ra))
+              ? `${Number(item.ra).toFixed(4)}°`
+              : (item.ra || "N/A");
+            document.getElementById("obj-dec").textContent =
+              item.dec !== undefined && !isNaN(Number(item.dec))
+                ? `${Number(item.dec).toFixed(4)}°`
+                : (item.dec || "N/A");
           } else {
-            document.getElementById("obj-id").textContent = `Object "${targetId}" Not Found`;
+            document.getElementById("obj-id").textContent = "Object Not Found";
           }
         })
         .catch(err => {
           console.error("Error loading JSON file:", err);
           document.getElementById("obj-id").textContent = "Error Loading Data";
         });
-    });
+    })
   </script>
 </body>
 
