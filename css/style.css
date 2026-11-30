@@ -319,9 +319,9 @@ img {
 
 .content-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 4rem;
-  max-width: 2000px;
+  max-width: 1100px;
   margin: 0 auto;
   align-items: center;
 }
