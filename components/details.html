@@ -51,27 +51,60 @@
 
       // Note: The NGC-IC-M-essentials.json file contains M, NGC, IC, Sh, LDN, C
       // Missing HCG, PGC, UGC, B
+    //   fetch('/space-portal/assets/data/NGC-IC-M-essentials.json')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //       if (item) {
+    //         document.title = `${item.id} - ${item.type || 'Object Details'}`;
+    //         document.getElementById("obj-id").textContent = item.id;
+    //         document.getElementById("obj-catalog").textContent = item.catalog;
+    //         document.getElementById("obj-type").textContent = item.type;
+    //         document.getElementById("obj-constellation").textContent = item.constellation;
+    //         document.getElementById("obj-ra").textContent = item.ra;
+    //         document.getElementById("obj-dec").textContent = item.dec;
+    //         } else {
+    //         document.getElementById("obj-id").textContent = "Object Not Found";
+    //         imgElement.style.display = "none";
+    //       }
+    //     })
+    //     .catch(err => {
+    //       console.error("Error loading JSON file:", err);
+    //       document.getElementById("obj-id").textContent = "Error Loading Data";
+    //     });
+    // })
+
+    const normalizedTarget = targetId.trim().toLowerCase();
+
+      // Note: The NGC-IC-M-essentials.json file contains M, NGC, IC, Sh, LDN, C
+      // Missing HCG, PGC, UGC, B
       fetch('/space-portal/assets/data/NGC-IC-M-essentials.json')
-        .then(response => response.json())
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
         .then(data => {
+          // Works whether data is an Array of objects or an Object keyed by ID
+          const item = Array.isArray(data)
+            ? data.find(obj => obj.id && obj.id.trim().toLowerCase() === normalizedTarget)
+            : Object.values(data).find(obj => obj.id && obj.id.trim().toLowerCase() === normalizedTarget) || data[targetId];
+
           if (item) {
             document.title = `${item.id} - ${item.type || 'Object Details'}`;
             document.getElementById("obj-id").textContent = item.id;
-            document.getElementById("obj-catalog").textContent = item.catalog;
-            document.getElementById("obj-type").textContent = item.type;
-            document.getElementById("obj-constellation").textContent = item.constellation;
-            document.getElementById("obj-ra").textContent = item.ra;
-            document.getElementById("obj-dec").textContent = item.dec;
-            } else {
-            document.getElementById("obj-id").textContent = "Object Not Found";
-            imgElement.style.display = "none";
+            document.getElementById("obj-catalog").textContent = item.catalog || "N/A";
+            document.getElementById("obj-type").textContent = item.type || "N/A";
+            document.getElementById("obj-constellation").textContent = item.constellation || "N/A";
+            document.getElementById("obj-ra").textContent = item.ra || "N/A";
+            document.getElementById("obj-dec").textContent = item.dec || "N/A";
+          } else {
+            document.getElementById("obj-id").textContent = `Object "${targetId}" Not Found`;
           }
         })
         .catch(err => {
           console.error("Error loading JSON file:", err);
           document.getElementById("obj-id").textContent = "Error Loading Data";
         });
-    })
+    });
   </script>
 </body>
 
