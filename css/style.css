@@ -1778,7 +1778,7 @@ body.in-fullscreen .dropdown-content::before {
   border-color: #7afffa;
   box-shadow: 0 0 24px rgba(0, 255, 247, 0.55);
 }
-/* 
+
 .hero-dropdown {
   display: none;
   position: absolute;
@@ -1806,4 +1806,4 @@ body.in-fullscreen .dropdown-content::before {
 .hero-dropdown .search-result-item a:hover {
   background-color: rgba(0, 255, 247, 0.14);
   color: #00fff7;
-} */
+}
