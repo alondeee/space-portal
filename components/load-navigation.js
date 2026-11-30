@@ -240,7 +240,7 @@ async function loadMusicPlayer() {
 async function loadAndInitMusicPlayer() {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "/space-portal/js/music-player.js";
+    script.src = "/space-portal/components/music-player.js";
     script.onload = () => {
       setTimeout(() => {
         if (typeof initMusicPlayer === "function") {
