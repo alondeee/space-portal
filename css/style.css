@@ -1815,14 +1815,8 @@ body.in-fullscreen .dropdown-content::before {
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background: rgb(0, 0, 0);
-  margin: 10px 0;
-  width: 300px; /* All same width */
+  width: 300px;
   height: 400px;
-  /* display: flex; */
   border-radius: 10px;
-  /* flex-wrap: wrap;
-  align-self: center;
-  flex-direction: column;
-  transition: transform 0.2s;
-  justify-content: flex-start; */
+  margin: 0 auto;
 }
