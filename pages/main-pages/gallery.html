@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="icon" href="../../assets/page_icons/gallery.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+    font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+    img-src 'self' data: https:;
+    connect-src 'self' https://api.nasa.gov;
+    base-uri 'self';
+    form-action 'self';" />
+
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+</head>
+
+<body>
+  <main>
+    <section id="gallery-preview" class="content-section dark-section">
+      <div class="section-header">
+        <h2><i class="fas fa-images"></i> Cosmic Gallery</h2>
+        <p>Stunning images from space telescopes and observatories</p>
+        <p>
+          Certain Images maybe not clear due to certain pictures were taken
+          when
+          <br />
+          Hubble Space Telescope had a tiny flaw in its main mirror. After
+          1993, Astronauts repaired the Hubble Lenses, making it sharp again
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <!-- Artemis II -->
+        <div class="gallery-item">
+          <div class="image-container">
+            <img src="images/placeholder.jpg" data-src="/space-portal/images/artemis-II.jpg" alt="artemis-II" class="lazy-image" />
+            <button class="download-btn" data-image="/space-portal/images/artemis-II.jpg">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+          <div class="gallery-caption">
+            <h3>Artemis II</h3>
+          </div>
+        </div>
+
+        <!-- 47 Tucanae -->
+        <div class="gallery-item">
+          <div class="image-container">
+            <img src="images/placeholder.jpg" data-src="/space-portal/images/47-Tucanae.jpg" alt="Tucana" class="lazy-image" />
+            <button class="download-btn" data-image="/space-portal/images/47-Tucanae.jpg">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+          <div class="image-credit">
+            By ESA/Hubble, CC BY 4.0,
+            <a
+              href="https://commons.wikimedia.org/w/index.php?curid=40242016">https://commons.wikimedia.org/w/index.php?curid=40242016</a>
+          </div>
+          <div class="gallery-caption">
+            <h3>47 Tucanae</h3>
+          </div>
+        </div>
+
+        <!-- Coma-cl -->
+        <div class="gallery-item">
+          <div class="image-container">
+            <img src="images/placeholder.jpg" data-src="/space-portal/images/coma-cl.jpg" alt="Coma Cluster" class="lazy-image" />
+            <button class="download-btn" data-image="/space-portal/images/coma-cl.jpg">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+          <div class="gallery-caption">
+            <h3>Coma Cluster (Abell 1656)</h3>
+          </div>
+        </div>
+
+        <!-- Lagoon Nebula -->
+        <div class="gallery-item">
+          <div class="image-container">
+            <img src="images/placeholder.jpg" data-src="/space-portal/images/lagoon-neb.jpg" alt="Lagoon Nebula" class="lazy-image" />
+            <button class="download-btn" data-image="/space-portal/images/lagoon-neb.jpg">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+          <div class="gallery-caption">
+            <h3>Lagoon Nebula</h3>
+          </div>
+        </div>
+
+        <!-- star-system -->
+        <div class="gallery-item">
+          <div class="image-container">
+            <img src="images/placeholder.jpg" data-src="/space-portal/images/star-system.jpg" alt="Star System" class="lazy-image" />
+            <button class="download-btn" data-image="/space-portal/images/star-system.jpg">
+              <i class="fas fa-download"></i> Download
+            </button>
+          </div>
+          <div class="gallery-caption">
+            <h3>Extreme Debris Disk (Artist's Concept)</h3>
+          </div>
+        </div>
+      </div>
+      <div class="image-info">
+        <p>
+          <strong>Image Credits:</strong> All images are from NASA, ESA,
+          Hubble, Webb, and other publicly available scientific archives.
+          Educational use permitted.
+        </p>
+      </div>
+    </section>
+  </main>
+  <div id="sidePanel" class="side-panel">
+    <button id="closePanel" class="close-btn">×</button>
+    <div class="panel-image">
+      <img id="panelImage" src="" alt="" />
+    </div>
+  </div>
+  <div id="panelOverlay" class="panel-overlay"></div>
+  <script src="/space-portal/components/load-navigation.js"></script>
+  <script src="/space-portal/components/script.js"></script>
+  <script src="/space-portal/components/search-index.js"></script>
+  <script>
+    console.log("Page loaded successfully!");
+  </script>
+</body>
+
+</html>
