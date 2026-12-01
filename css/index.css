@@ -10,7 +10,7 @@
 }
 
 .index-search-btn {
-  position: absolute;
+  position: relative;
   left: 20px;
   color: #00fff7;
   font-size: 1.15rem;
@@ -50,12 +50,12 @@
   border: 1px solid var(--border-color);
   background: black;
   color: white;
-  width: 400px;
+  width: 1000px;
   transition: width 0.3s ease;
 }
 
 #index-site-search:focus {
-  width: 400px;
+  width: 1000px;
   outline: none;
   border-color: var(--accent-blue);
   box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.2);
