@@ -14,14 +14,17 @@ fetch("/space-portal/assets/data/NGC-IC-M-essentials.json")
       (a.id || "").localeCompare(b.id || "", undefined, {
         numeric: true,
         sensitivity: "base",
-      })
+      }),
     );
   })
   .catch((err) => console.error("Could not load database:", err));
 
 function initSearch(retries = 0) {
-  const searchInput = document.querySelectorAll("#site-search, #index-site-search");
-  const resultsContainer = document.getElementById("search-results");
+  const searchInput = [
+    document.getElementById("site-search"),
+    document.getElementById("index-site-search"),
+  ].filter(Boolean);
+  const resultsContainer = document.getElementById("search-results", "hero-dropdown");
 
   if (!searchInput || !resultsContainer) {
     // If navigation.html hasn't finished loading yet, try again in 100ms
