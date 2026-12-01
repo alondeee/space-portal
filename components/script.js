@@ -314,29 +314,6 @@ function initSlideshow() {
   }
 }
 
-function initContactForm() {
-  console.log("Initializing contact form...");
-
-  const contactForm = document.getElementById("contact-form");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const name = document.getElementById("name").value;
-      const email = document.getElementById("email").value;
-      const message = document.getElementById("message").value;
-
-      if (name && email && message) {
-        alert("Thank you for your message! (This is a demo)");
-        contactForm.reset();
-      } else {
-        alert("Please fill in all fields.");
-      }
-    });
-  }
-}
-
 function initThemeToggle() {
   const themeToggle = document.getElementById("theme-toggle");
   const sunIcon = document.querySelector(".fa-sun");
@@ -401,7 +378,6 @@ document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
     initSearch(); // ADD THIS LINE
     initQuiz();
-    initContactForm();
 
     if (window.location.pathname.includes("quiz")) {
       initQuiz();
@@ -409,10 +385,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (window.location.pathname.includes("gallery")) {
       initGallery();
-    }
-
-    if (window.location.pathname.includes("contact")) {
-      initContactForm();
     }
 
     console.log("✓ Page-specific scripts loaded");

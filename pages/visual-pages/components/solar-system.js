@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "sun",
       radius: 10,
       distance: 0,
-      texture: "../../../../assets/solar_system_textures/sun-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/sun-2k.jpg",
       materialProps: {
         emissive: 0xffff00,
         emissiveIntensity: 0.5,
@@ -62,56 +62,56 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "mercury",
       radius: 0.4,
       distance: 28,
-      texture: "../../../../assets/solar_system_textures/mercury-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/mercury-2k.jpg",
       rotationSpeed: 0.004,
     },
     {
       name: "venus",
       radius: 0.9,
       distance: 44,
-      texture: "../../../../assets/solar_system_textures/venus-atmosphere-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/venus-atmosphere-2k.jpg",
       rotationSpeed: -0.002,
     },
     {
       name: "earth",
       radius: 1,
       distance: 62,
-      texture: "../../../../assets/solar_system_textures/earth-daymap-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/earth-daymap-2k.jpg",
       rotationSpeed: 0.01,
     },
     {
       name: "mars",
       radius: 0.5,
       distance: 78,
-      texture: "../../../../assets/solar_system_textures/mars-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/mars-2k.jpg",
       rotationSpeed: 0.008,
     },
     {
       name: "jupiter",
       radius: 3,
       distance: 100,
-      texture: "../../../../assets/solar_system_textures/jupiter-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/jupiter-2k.jpg",
       rotationSpeed: 0.02,
     },
     {
       name: "saturn",
       radius: 2.5,
       distance: 130,
-      texture: "../../../../assets/solar_system_textures/saturn-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/saturn-2k.jpg",
       rotationSpeed: 0.015,
     },
     {
       name: "uranus",
       radius: 1.5,
       distance: 160,
-      texture: "../../../../assets/solar_system_textures/uranus-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/uranus-2k.jpg",
       rotationSpeed: 0.012,
     },
     {
       name: "neptune",
       radius: 1.4,
       distance: 180,
-      texture: "../../../../assets/solar_system_textures/neptune-2k.jpg",
+      texture: "/space-portal/assets/solar_system_textures/neptune-2k.jpg",
       rotationSpeed: 0.01,
     },
   ];
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!planets.saturn) return;
 
     const ringTexture = loader.load(
-      "../../../../assets/solar_system_textures/saturn-ring-2k.png",
+      "/space-portal/assets/solar_system_textures/saturn-ring-2k.png",
     ); // You'll need a ring texture
     const ringGeometry = new THREE.RingGeometry(3, 6, 64);
     const ringMaterial = new THREE.MeshBasicMaterial({
