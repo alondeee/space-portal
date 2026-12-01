@@ -43,6 +43,24 @@
   box-shadow: 0 0 24px rgba(0, 255, 247, 0.55);
 }
 
+#index-site-search {
+  padding: 8px 15px;
+  padding-right: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: black;
+  color: white;
+  width: 400px;
+  transition: width 0.3s ease;
+}
+
+#index-site-search:focus {
+  width: 400px;
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.2);
+}
+
 .hero-dropdown {
   display: none;
   position: absolute;
