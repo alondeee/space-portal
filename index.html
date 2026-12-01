@@ -63,11 +63,19 @@
     </section>
 
     <section class="section1">
-      <div class="search-container-section1">
+      <!-- <div class="search-container-section1">
         <i class="fas fa-search search-icon" aria-hidden="true"></i>
         <input type="text" id="hero-search"
           placeholder="Search 7,840+ NGC, IC & Messier objects (e.g., M31, NGC 1976)..."
           aria-label="Search astronomical catalogs" autocomplete="off" />
+        <div id="search-results" class="hero-dropdown"></div>
+      </div> -->
+
+      <div class="index-search-container">
+        <input type="search" id="site-search" placeholder="Search 7,840+ NGC, IC & Messier objects (e.g., M31, NGC 1976)..." aria-label="Search the site" />
+        <button id="index-search-button" class="index-search-btn">
+          <i class="fas fa-search"></i>
+        </button>
         <div id="search-results" class="hero-dropdown"></div>
       </div>
 
