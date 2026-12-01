@@ -1,0 +1,66 @@
+
+/* Details.html codes */
+#obj-image {
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.obj-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+#obj-id {
+  color: #00fff7;
+  text-align: center;
+}
+
+#obj-catalog,
+#obj-type,
+#obj-constellation,
+#obj-ra,
+#obj-dec {
+  color: #fffe15;
+  text-align: left;
+  font-family: "Coming Soon", sans-serif;
+}
+
+.object-image-container {
+  width: 25%;
+  max-width: 25%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+.obj-label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+}
+
+@media (min-width: 768px) {
+  .object-image-container {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  #obj-id {
+    flex: auto;
+  }
+
+  .object-info,
+  .object-media {
+    flex: 1;
+  }
+}
