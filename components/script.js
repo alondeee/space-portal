@@ -314,6 +314,37 @@ function initSlideshow() {
   }
 }
 
+function initContactForm() {
+  const contactForm = document.getElementById("contact-form");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch("https://web3forms.com", {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert("Thank you for your message! We will get back to you soon.");
+          contactForm.reset();
+        } else {
+          alert("Error: " + result.message);
+        }
+      } catch (error) {
+        alert("Network error. Please try again later.");
+      }
+    });
+  }
+}
+
+
 function initThemeToggle() {
   const themeToggle = document.getElementById("theme-toggle");
   const sunIcon = document.querySelector(".fa-sun");
@@ -378,6 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
     initSearch(); // ADD THIS LINE
     initQuiz();
+    initContactForm();
 
     if (window.location.pathname.includes("quiz")) {
       initQuiz();
