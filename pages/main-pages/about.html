@@ -4,10 +4,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us</title>
-  <link rel="stylesheet" href="/space-portal/css/style.css" />
-  <link rel="stylesheet" href="/space-portal/css/contact.css" />
-  <link rel="icon" href="/space-portal/assets/page_icons/Info.png" />
 
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
@@ -23,6 +19,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="format-detection" content="telephone=no" />
 
+  <title>About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/space-portal/css/style.css" />
+  <link rel="stylesheet" href="/space-portal/css/index.css" />
+  <link rel="icon" href="/space-portal/assets/space-portal-logo/brain.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -59,29 +61,26 @@
           <input type="hidden" name="access_key" value="35c11cf2-b360-4b1c-b9f0-24a3b0342a29" />
 
           <div class="form-group">
-            <!-- <label for="name">Name:</label> -->
             <input type="text" id="name" name="name" required />
           </div>
 
           <div class="form-group">
-            <!-- <label for="email">Email:</label> -->
             <input type="email" id="email" name="email" required />
           </div>
 
           <div class="form-group">
-            <!-- <label for="message">Message:</label> -->
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
 
           <button type="submit" class="btn-primary">Send Message</button>
         </form>
       </section>
-    <section id="section2" class="content-section dark-section">
-      <div class="section-header">
-        <h2><i class="fas fa-icon-here"></i> Other ways to Connect</h2>
-        <p><strong>Email: </strong>space-portal@gmail.com</p>
-      </div>
-    </section>
+      <section id="section2" class="content-section dark-section">
+        <div class="section-header">
+          <h2><i class="fas fa-icon-here"></i> Other ways to Connect</h2>
+          <p><strong>Email: </strong>space-portal@gmail.com</p>
+        </div>
+      </section>
   </main>
   <script src="/space-portal/components/search-index.js" defer></script>
   <script src="/space-portal/components/load-navigation.js" defer></script>
