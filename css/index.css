@@ -10,7 +10,7 @@
 }
 
 .index-search-btn {
-  position: relative;
+  position: absolute;
   left: 20px;
   color: #00fff7;
   font-size: 1.15rem;
