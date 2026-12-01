@@ -90,51 +90,6 @@ function initInteractiveElements() {
   });
 }
 
-function initQuiz() {
-  console.log("Initializing quiz...");
-  const quizQuestions = document.querySelectorAll(".quiz-question");
-  const quizOptions = document.querySelectorAll(".quiz-option");
-  const scoreDisplay = document.getElementById("quiz-score");
-
-  let score = 0;
-  let answered = 0;
-  const totalQuestions = quizQuestions.length;
-
-  if (quizQuestions.length > 0) {
-    quizOptions.forEach((option) => {
-      option.addEventListener("click", function () {
-        if (this.classList.contains("answered")) return;
-
-        const isCorrect = this.dataset.correct === "true";
-        const question = this.closest(".quiz-question");
-        question.querySelectorAll(".quiz-option").forEach((opt) => {
-          opt.classList.add("answered");
-          opt.style.pointerEvents = "none";
-        });
-        if (isCorrect) {
-          this.classList.add("correct");
-          score++;
-        } else {
-          this.classList.add("incorrect");
-          question
-            .querySelector('[data-correct="true"]')
-            .classList.add("correct");
-        }
-
-        answered++;
-        if (scoreDisplay) {
-          scoreDisplay.textContent = `Score: ${score}/${totalQuestions}`;
-        }
-        if (answered === totalQuestions) {
-          setTimeout(() => {
-            alert(`Quiz Complete!\nYou scored ${score}/${totalQuestions}`);
-          }, 500);
-        }
-      });
-    });
-  }
-}
-
 function initLazyLoading() {
   if ("IntersectionObserver" in window) {
     const lazyImages = document.querySelectorAll(".lazy-image");
@@ -377,11 +332,6 @@ document.addEventListener("DOMContentLoaded", function () {
     initSlideshow();
     initThemeToggle();
     initSearch(); // ADD THIS LINE
-    initQuiz();
-
-    if (window.location.pathname.includes("quiz")) {
-      initQuiz();
-    }
 
     if (window.location.pathname.includes("gallery")) {
       initGallery();
@@ -390,29 +340,3 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("✓ Page-specific scripts loaded");
   }, 300);
 });
-
-function generateCSRFToken() {
-  const token = {
-    value: Math.random().toString(36).substring(2) + Date.now().toString(36),
-    expires: Date.now() + 3600000,
-  };
-
-  sessionStorage.setItem("csrf_token", JSON.stringify(token));
-  return token.value;
-}
-
-function validateCSRFToken(submittedToken) {
-  const stored = JSON.parse(sessionStorage.getItem("csrf_token"));
-
-  if (!stored) return false;
-  if (Date.now() > stored.expires) {
-    sessionStorage.removeItem("csrf_token");
-    return false;
-  }
-  return submittedToken === stored.value;
-}
-
-if (window.top !== window.self) {
-  document.write = null;
-  window.top.location = window.self.location;
-}
