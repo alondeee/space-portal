@@ -20,7 +20,7 @@ fetch("/space-portal/assets/data/NGC-IC-M-essentials.json")
   .catch((err) => console.error("Could not load database:", err));
 
 function initSearch(retries = 0) {
-  const searchInput = document.getElementById("site-search", "hero-search");
+  const searchInput = document.getElementById("site-search", "index-site-search");
   const resultsContainer = document.getElementById("search-results", "hero-dropdown");
 
   if (!searchInput || !resultsContainer) {
