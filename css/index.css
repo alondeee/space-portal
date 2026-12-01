@@ -1,5 +1,5 @@
 /* Search container for Index */
-.index-search-container {
+.search-container-section1 {
   position: relative;
   display: flex;
   align-items: center;
@@ -17,7 +17,7 @@
   pointer-events: none;
 }
 
-.index-search-container input {
+.search-container-section1 input {
   width: 100%;
   padding: 16px 24px 16px 50px;
   font-size: 1.05rem;
@@ -33,11 +33,11 @@
     background-color 0.25s ease;
 }
 
-.index-search-container input::placeholder {
+.search-container-section1 input::placeholder {
   color: #9aa5ce;
 }
 
-.index-search-container input:focus {
+.search-container-section1 input:focus {
   background-color: #181c36;
   border-color: #7afffa;
   box-shadow: 0 0 24px rgba(0, 255, 247, 0.55);
