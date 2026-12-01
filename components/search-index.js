@@ -19,21 +19,10 @@ fetch("/space-portal/assets/data/NGC-IC-M-essentials.json")
   })
   .catch((err) => console.error("Could not load database:", err));
 
-function initSearch(retries = 0) {
-  const searchInput = document.querySelectorAll(
-    "#site-search, #index-site-search",
-  );
-  const resultsContainer = document.querySelectorAll(
-    "#search-results, #index-search-results",
-  );
-
-  if (!searchInput || !resultsContainer) {
-    // If navigation.html hasn't finished loading yet, try again in 100ms
-    if (retries < 30) {
-      setTimeout(() => initSearch(retries + 1), 100);
-    }
-    return;
-  }
+function setupSearchBar(searchInput, resultsContainer) {
+  // Skip if missing on this page or already set up
+  if (!searchInput || !resultsContainer || searchInput.dataset.bound) return;
+  searchInput.dataset.bound = "true";
 
   let currentMatches = [];
 
@@ -93,6 +82,26 @@ function initSearch(retries = 0) {
       resultsContainer.style.display = "none";
     }
   });
+}
+
+function initSearch(retries = 0) {
+  // Set up Index search (runs immediately if on index.html)
+  const indexInput = document.getElementById("index-site-search");
+  const indexResults = document.getElementById("index-search-results");
+  setupSearchBar(indexInput, indexResults);
+
+  // Set up Nav search (retries until navigation.html finishes loading)
+  const navInput = document.getElementById("site-search");
+  const navResults = document.getElementById("search-results");
+
+  if (!navInput || !navResults) {
+    if (retries < 30) {
+      setTimeout(() => initSearch(retries + 1), 100);
+    }
+    return;
+  }
+
+  setupSearchBar(navInput, navResults);
 }
 
 document.addEventListener("DOMContentLoaded", () => initSearch());
