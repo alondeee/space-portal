@@ -19,7 +19,7 @@
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
     font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;
     img-src 'self' data: https:;
-    connect-src 'self' https://api.nasa.gov;
+    connect-src 'self' https://api.nasa.gov https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://space-portal.onrender.com;
     base-uri 'self';
     form-action 'self';" />
 
@@ -208,8 +208,8 @@
         </section>
     </main>
 
-    <script src="https://jsdelivr.net"></script>
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
     <script src="/space-portal/pages/edu-pages/ap-pages/ab-mag/magnitude-lab.js"></script>
     <script src="/space-portal/components/script.js"></script>
     <script src="/space-portal/components/search-index.js"></script>
