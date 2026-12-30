@@ -82,6 +82,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  let msg = `Loaded <b>${data.stars.length}</b> object(s) observed from <b>${data.observer}</b>.`;
+  if (data.not_found && data.not_found.length > 0) {
+    msg += ` <span style="color:#f87171;">(Not found / no parallax: ${data.not_found.join(", ")})</span>`;
+  }
+  statusText.innerHTML = msg;
+
+
   btnApparent.addEventListener("click", () => {
     isAbsoluteMode = false;
     statusText.innerHTML = "<strong>Apparent Mode:</strong> True 3D coordinates & brightness as seen from <b>" + (observerInput.value || "Observer") + "</b>.";
