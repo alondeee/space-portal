@@ -33,7 +33,7 @@ form.addEventListener('submit', async (e) => {
                 data.papers.map(p => {
                     const title = p.title ? p.title[0] : p.bibcode;
                     const year = p.year || '';
-                    const url = `https://harvard.edu{p.bibcode}/abstract`;
+                    const url = 'https://' + 'ui.adsabs.' + 'harvard.edu' + `/abs/${p.bibcode}/abstract`;
                     return `<li><a href="${url}" target="_blank">${title} (${year})</a> — <em>${p.pub || p.bibcode}</em></li>`;
                 }).join('') +
                 '</ul></div>';

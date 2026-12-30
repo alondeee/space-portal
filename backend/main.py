@@ -36,7 +36,7 @@ def fetch_nasa_ads(query: str):
     params = {
         "q": filtered_q,
         "fl": "title,author,year,pub,bibcode,abstract",
-        "rows": 8,
+        "rows": 10,
         "sort": "score desc"
     }
     res = requests.get(url, headers=headers, params=params, timeout=10)
@@ -51,7 +51,7 @@ def fetch_simbad_and_ned(obj_name: str):
         return data
     # 1. SIMBAD TAP query
     try:
-        tap_url = "https://scixplorer.org/" + "/simbad/sim-tap/sync"
+        tap_url = "https://" + "simbad.cfa." + "harvard.edu" + "/simbad/sim-tap/sync"
         adql = f"SELECT main_id, ra, dec, otype_txt FROM basic JOIN ident ON oid = oidref WHERE id = '{obj_name}'"
         r = requests.get(tap_url, params={"request": "doQuery", "lang": "adql", "format": "json", "query": adql}, timeout=8)
         if r.status_code == 200:
@@ -63,7 +63,7 @@ def fetch_simbad_and_ned(obj_name: str):
 
     # 2. NASA/IPAC NED ObjectLookup
     try:
-        ned_url = "https://caltech.edu" + f"/srs/ObjectLookup?name={obj_name}&of=json"
+        ned_url = "https://ned.ipac.caltech.edu" + f"/srs/ObjectLookup?name={obj_name}&of=json"
         r = requests.get(ned_url, timeout=8)
         if r.status_code == 200:
             data["NED"] = r.json()
