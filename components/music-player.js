@@ -97,17 +97,6 @@ function initMusicPlayer() {
       .catch((err) => console.log("Track advance failed:", err));
   });
 
-  if (localStorage.getItem("musicPlaying") === "true") {
-    document.body.addEventListener(
-      "click",
-      function startMusicOnce() {
-        audio.play().catch(() => console.log("Auto-play blocked"));
-      },
-      { once: true },
-    );
-  }
-
-
   function makeMusicPlayerDraggable() {
     const player = document.getElementById("music-player");
     if (!player || player.dataset.draggableReady === "true") return;
