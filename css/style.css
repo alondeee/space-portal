@@ -541,6 +541,13 @@ img {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(77, 171, 247, 0.3);
   backdrop-filter: blur(10px);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+#music-player:active {
+  cursor: grabbing;
 }
 
 .music-controls {
