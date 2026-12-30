@@ -305,28 +305,44 @@ img {
   }
 }
 
-main h2 {
-  text-align: center; 
+main {
+  width: 100%;
+  margin: 0 auto;
+}
+
+main > h2,
+main > h3,
+main > p,
+main > ul {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+main > h2 {
+  text-align: center;
+  margin-top: 2.5rem;
   margin-bottom: 1.5rem;
   color: lightblue;
 }
 
-main h3 {
+main > h3 {
   margin-top: 2rem;
   margin-bottom: 0.8rem;
   color: rgb(0, 242, 255);
 }
 
-main p,
-main li {
+main > p,
+main > li {
   margin-bottom: 1rem;
   line-height: 1.75;
 }
 
-main ul {
-  padding-left: 24px; 
+main > ul {
+  padding-left: 48px;
 }
-
 
 .section-header {
   text-align: center;
