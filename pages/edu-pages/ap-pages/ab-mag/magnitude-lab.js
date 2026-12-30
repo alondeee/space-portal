@@ -1,4 +1,3 @@
-// js/labs/magnitude-lab.js
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("mag-compare-form");
   const observerInput = document.getElementById("observer-input");
