@@ -1,6 +1,3 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
 export function initMagnitudeLab(containerId, toggleBtnId, statusTextId) {
     const container = document.getElementById(containerId);
     const toggleBtn = document.getElementById(toggleBtnId);
