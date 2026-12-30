@@ -136,12 +136,20 @@ header {
 }
 
 h1,
-h2,
-h3,
-h4 {
+h2 {
   font-family: "Orbitron", sans-serif;
   font-weight: 700;
   line-height: 1.2;
+}
+
+h3,
+h4{
+  font-family: "Montserrat", sans-serif;
+}
+
+p, 
+li {
+  font-family: "Roboto", sans-serif;
 }
 
 a {
@@ -326,27 +334,19 @@ img {
   align-items: center;
 }
 
-.content-text {
-  max-width: 75ch;
-  margin: 0 auto;
-}
-
 .content-text h3 {
-  font-size: 1.5rem;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
   color: rgb(0, 242, 255);
   font-family: "Montserrat", sans-serif;
 }
 
-.content-text p,
-.content-text li {
-  font-family: "Roboto", sans-serif; /* Switches off Orbitron for easy reading */
-  margin-bottom: 1.2rem;
+.content-text p {
+  margin-bottom: 1.5rem;
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #e2e8f0;
 }
+
 
 @media (max-width: 768px) {
   .hero-content h2 {
