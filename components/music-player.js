@@ -8,6 +8,7 @@ function initMusicPlayer() {
   const volumeSlider = document.getElementById("volume-slider");
 
   if (!audio) return;
+  makeMusicPlayerDraggable();
 
   const playlist = [
     "/space-portal/assets/audio/space-ambient.mp3",
@@ -90,7 +91,7 @@ function initMusicPlayer() {
     currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
     localStorage.setItem("musicTrackIndex", currentTrackIndex);
     audio.src = playlist[currentTrackIndex];
-    
+
     audio.play()
       .then(() => console.log("Now playing:", playlist[currentTrackIndex]))
       .catch((err) => console.log("Track advance failed:", err));
@@ -106,69 +107,68 @@ function initMusicPlayer() {
     );
   }
 
+
+  function makeMusicPlayerDraggable() {
+    const player = document.getElementById("music-player");
+    if (!player || player.dataset.draggableReady === "true") return;
+    player.dataset.draggableReady = "true";
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function startDrag(clientX, clientY, target) {
+      // Don't hijack clicks on buttons, sliders, or links inside the player
+      if (target.closest("button, input, a, select")) return;
+
+      isDragging = true;
+      const rect = player.getBoundingClientRect();
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+
+      // Switch from bottom/right anchoring to top/left so it moves freely
+      player.style.bottom = "auto";
+      player.style.right = "auto";
+      player.style.left = rect.left + "px";
+      player.style.top = rect.top + "px";
+    }
+
+    function onDrag(clientX, clientY) {
+      if (!isDragging) return;
+
+      // Keep the player inside the visible browser window
+      const maxX = window.innerWidth - player.offsetWidth;
+      const maxY = window.innerHeight - player.offsetHeight;
+      const newLeft = Math.max(0, Math.min(clientX - offsetX, maxX));
+      const newTop = Math.max(0, Math.min(clientY - offsetY, maxY));
+
+      player.style.left = newLeft + "px";
+      player.style.top = newTop + "px";
+    }
+
+    function endDrag() {
+      isDragging = false;
+    }
+
+    // Mouse events (Desktop)
+    player.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY, e.target));
+    document.addEventListener("mousemove", (e) => onDrag(e.clientX, e.clientY));
+    document.addEventListener("mouseup", endDrag);
+
+    // Touch events (Mobile / Tablet)
+    player.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      startDrag(t.clientX, t.clientY, e.target);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      const t = e.touches[0];
+      onDrag(t.clientX, t.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchend", endDrag);
+  }
+
   console.log("Music player ready");
 }
-
-function makeMusicPlayerDraggable() {
-  const player = document.getElementById("music-player");
-  if (!player) return;
-
-  let isDragging = false;
-  let offsetX = 0;
-  let offsetY = 0;
-
-  function startDrag(clientX, clientY, target) {
-    // Don't hijack clicks on buttons, sliders, or links inside the player
-    if (target.closest("button, input, a, select")) return;
-
-    isDragging = true;
-    const rect = player.getBoundingClientRect();
-    offsetX = clientX - rect.left;
-    offsetY = clientY - rect.top;
-
-    // Switch from bottom/right anchoring to top/left so it moves freely
-    player.style.bottom = "auto";
-    player.style.right = "auto";
-    player.style.left = rect.left + "px";
-    player.style.top = rect.top + "px";
-  }
-
-  function onDrag(clientX, clientY) {
-    if (!isDragging) return;
-
-    // Keep the player inside the visible browser window
-    const maxX = window.innerWidth - player.offsetWidth;
-    const maxY = window.innerHeight - player.offsetHeight;
-    const newLeft = Math.max(0, Math.min(clientX - offsetX, maxX));
-    const newTop = Math.max(0, Math.min(clientY - offsetY, maxY));
-
-    player.style.left = newLeft + "px";
-    player.style.top = newTop + "px";
-  }
-
-  function endDrag() {
-    isDragging = false;
-  }
-
-  // Mouse events (Desktop)
-  player.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY, e.target));
-  document.addEventListener("mousemove", (e) => onDrag(e.clientX, e.clientY));
-  document.addEventListener("mouseup", endDrag);
-
-  // Touch events (Mobile / Tablet)
-  player.addEventListener("touchstart", (e) => {
-    const t = e.touches[0];
-    startDrag(t.clientX, t.clientY, e.target);
-  }, { passive: true });
-
-  document.addEventListener("touchmove", (e) => {
-    if (!isDragging) return;
-    const t = e.touches[0];
-    onDrag(t.clientX, t.clientY);
-  }, { passive: true });
-
-  document.addEventListener("touchend", endDrag);
-}
-
-// Call it right after your music player HTML loads
-makeMusicPlayerDraggable();
