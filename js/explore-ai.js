@@ -1,6 +1,3 @@
-// js/explore-ai.js
-import { initMagnitudeLab } from './labs/magnitude-lab.js';
-
 const form = document.getElementById('ask-form');
 const questionInput = document.getElementById('question-input');
 const objectInput = document.getElementById('object-input');
@@ -47,10 +44,13 @@ form.addEventListener('submit', async (e) => {
             ${citationsHTML}
         `;
 
-        // Automatically trigger Three.js 10-parsec simulation if relevant
         if (data.threejs_lab === 'MAGNITUDE_LAB') {
             labWrapper.style.display = 'block';
-            initMagnitudeLab('threejs-canvas', 'toggle-10pc-btn', 'lab-status-text');
+            requestAnimationFrame(() => {
+                if (typeof window.initMagnitudeLab === 'function') {
+                    window.initMagnitudeLab('threejs-canvas', 'toggle-10pc-btn', 'lab-status-text');
+                }
+            });
         }
     } catch (err) {
         document.getElementById(loadingId).textContent = 'Error connecting to backend. Make sure uvicorn is running on port 8000!';

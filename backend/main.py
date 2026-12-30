@@ -36,7 +36,7 @@ def fetch_nasa_ads(query: str):
     params = {
         "q": filtered_q,
         "fl": "title,author,year,pub,bibcode,abstract",
-        "rows": 4,
+        "rows": 8,
         "sort": "score desc"
     }
     res = requests.get(url, headers=headers, params=params, timeout=10)
