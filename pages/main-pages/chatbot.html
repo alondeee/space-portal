@@ -1,25 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Explore Space AI — Space Educational Portal</title>
-    <link rel="stylesheet" href="/space-portal/css/style.css">
-    <style>
-        
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+    font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+    img-src 'self' data: https:;
+    connect-src 'self' https://api.nasa.gov https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://space-portal.onrender.com;
+    base-uri 'self';
+    form-action 'self';" />
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Explore Space AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/space-portal/css/style.css" />
+    <link rel="stylesheet" href="/space-portal/css/contact.css" />
+    <link rel="icon"
+        href="/space-portal/assets/space-portal-logo/Space-Educational-Portal-Transparent-Background.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
+
 <body>
     <div id="navigation-placeholder"></div>
 
     <div class="explore-container">
         <h1>Explore Space AI — Astrophysics Research Assistant</h1>
-        <p>Ask any astrophysics question. Answers are grounded in peer-reviewed papers (arXiv, Nature, IOP, MNRAS) and verified with interactive 3D physics labs.</p>
+        <p>Ask any astrophysics question. Answers are grounded in peer-reviewed papers (arXiv, Nature, IOP, MNRAS) and
+            verified with interactive 3D physics labs.</p>
 
         <div class="chat-box">
             <div id="chat-history"></div>
             <form id="ask-form" class="input-row">
-                <input type="text" id="question-input" placeholder="e.g., Explain absolute magnitude and distance modulus..." required>
-                <input type="text" id="object-input" placeholder="Optional star/galaxy (e.g., Sirius, M31)" style="max-width: 240px;">
+                <input type="text" id="question-input"
+                    placeholder="e.g., Explain absolute magnitude and distance modulus..." required>
+                <input type="text" id="object-input" placeholder="Optional star/galaxy (e.g., Sirius, M31)"
+                    style="max-width: 240px;">
                 <button type="submit">Ask Explore Space</button>
             </form>
         </div>
@@ -28,13 +54,19 @@
             <h3>Interactive 3D Lab: Apparent vs. Absolute Magnitude (10-Parsec Comparison)</h3>
             <button id="toggle-10pc-btn">Mode: APPARENT Magnitude (True Distance) — Click for 10 pc</button>
             <p id="lab-status-text" style="margin-top: 10px; color: #cbd5e1;">
-                <strong>Earth Observer View:</strong> <b>Sirius (m = -1.46)</b> looks brightest because it is only 2.64 pc away.
+                <strong>Earth Observer View:</strong> <b>Sirius (m = -1.46)</b> looks brightest because it is only 2.64
+                pc away.
             </p>
             <div id="threejs-canvas"></div>
         </div>
     </div>
 
-    <script src="/space-portal/components/load-navigation.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
     <script type="module" src="/space-portal/js/explore-ai.js"></script>
+    <script src="/space-portal/components/load-navigation.js" defer></script>
+    <script src="/space-portal/components/search-index.js" defer></script>
+    <script src="/space-portal/components/script.js" defer></script>
 </body>
+
 </html>
