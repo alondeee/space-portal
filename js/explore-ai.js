@@ -1,13 +1,11 @@
 const form = document.getElementById('ask-form');
 const questionInput = document.getElementById('question-input');
-const objectInput = document.getElementById('object-input');
 const chatHistory = document.getElementById('chat-history');
 const labWrapper = document.getElementById('threejs-lab-wrapper');
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const question = questionInput.value.trim();
-    const object_name = objectInput.value.trim();
     if (!question) return;
 
     // Show user message
@@ -22,7 +20,7 @@ form.addEventListener('submit', async (e) => {
         const res = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question, object_name })
+            body: JSON.stringify({ question })
         });
         const data = await res.json();
 
