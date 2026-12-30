@@ -305,6 +305,35 @@ img {
   }
 }
 
+main {
+  max-width: 850px;  
+  margin: 40px auto;   
+  padding: 0 24px;     
+}
+
+main h2 {
+  text-align: center; 
+  margin-bottom: 1.5rem;
+  color: lightblue;
+}
+
+main h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+  color: rgb(0, 242, 255);
+}
+
+main p,
+main li {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+main ul {
+  padding-left: 24px; 
+}
+
+
 .section-header {
   text-align: center;
   margin-bottom: 3rem;
