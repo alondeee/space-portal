@@ -1,5 +1,6 @@
-import * as THREE from 'https://jsdelivr.net';
-import { OrbitControls } from 'https://jsdelivr.net';
+// js/labs/magnitude-lab.js
+import * as THREE from 'https://unpkg.com';
+import { OrbitControls } from 'https://unpkg.com';
 
 export function initMagnitudeLab(containerId, toggleBtnId, statusTextId) {
     const container = document.getElementById(containerId);
