@@ -305,12 +305,6 @@ img {
   }
 }
 
-main {
-  max-width: 850px;  
-  margin: 40px auto;   
-  padding: 0 24px;     
-}
-
 main h2 {
   text-align: center; 
   margin-bottom: 1.5rem;
