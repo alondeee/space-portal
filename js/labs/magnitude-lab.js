@@ -1,5 +1,5 @@
-import * as THREE from 'https://jsdelivr.net';
-import { OrbitControls } from 'https://jsdelivr.net';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export function initMagnitudeLab(containerId, toggleBtnId, statusTextId) {
     const container = document.getElementById(containerId);
