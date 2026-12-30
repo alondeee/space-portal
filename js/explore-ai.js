@@ -19,9 +19,10 @@ form.addEventListener('submit', async (e) => {
 
     const loadingId = 'loading-' + Date.now();
     chatHistory.innerHTML += `<div id="${loadingId}" class="msg ai-msg">Searching NASA ADS, SIMBAD & NED...</div>`;
+    const BACKEND_URL = 'https://' + 'https://onrender.com' + '/api/ask';
 
     try {
-        const res = await fetch('https://onrender.com' + '/api/ask', {
+        const res = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question, object_name })
