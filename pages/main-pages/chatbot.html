@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Space AI — Space Educational Portal</title>
+    <link rel="stylesheet" href="/space-portal/css/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div id="navigation-placeholder"></div>
+
+    <div class="explore-container">
+        <h1>Explore Space AI — Astrophysics Research Assistant</h1>
+        <p>Ask any astrophysics question. Answers are grounded in peer-reviewed papers (arXiv, Nature, IOP, MNRAS) and verified with interactive 3D physics labs.</p>
+
+        <div class="chat-box">
+            <div id="chat-history"></div>
+            <form id="ask-form" class="input-row">
+                <input type="text" id="question-input" placeholder="e.g., Explain absolute magnitude and distance modulus..." required>
+                <input type="text" id="object-input" placeholder="Optional star/galaxy (e.g., Sirius, M31)" style="max-width: 240px;">
+                <button type="submit">Ask Explore Space</button>
+            </form>
+        </div>
+
+        <div id="threejs-lab-wrapper">
+            <h3>Interactive 3D Lab: Apparent vs. Absolute Magnitude (10-Parsec Comparison)</h3>
+            <button id="toggle-10pc-btn">Mode: APPARENT Magnitude (True Distance) — Click for 10 pc</button>
+            <p id="lab-status-text" style="margin-top: 10px; color: #cbd5e1;">
+                <strong>Earth Observer View:</strong> <b>Sirius (m = -1.46)</b> looks brightest because it is only 2.64 pc away.
+            </p>
+            <div id="threejs-canvas"></div>
+        </div>
+    </div>
+
+    <script src="/space-portal/components/load-navigation.js"></script>
+    <script type="module" src="/space-portal/js/explore-ai.js"></script>
+</body>
+</html>

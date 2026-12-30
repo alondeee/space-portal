@@ -36,6 +36,8 @@ Desktop.ini
 .env.production
 .env.development
 secrets/
+__pycache__/
+venv/
 keys/
 config.js    # If contains API keys
 config.local.js
