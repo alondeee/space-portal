@@ -326,17 +326,26 @@ img {
   align-items: center;
 }
 
+.content-text {
+  max-width: 75ch;
+  margin: 0 auto;
+}
+
 .content-text h3 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
   color: rgb(0, 242, 255);
   font-family: "Montserrat", sans-serif;
 }
 
-.content-text p {
-  margin-bottom: 1.5rem;
+.content-text p,
+.content-text li {
+  font-family: "Roboto", sans-serif; /* Switches off Orbitron for easy reading */
+  margin-bottom: 1.2rem;
   font-size: 1.1rem;
   line-height: 1.8;
+  color: #e2e8f0;
 }
 
 @media (max-width: 768px) {
