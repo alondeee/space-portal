@@ -1,186 +1,156 @@
 // js/labs/magnitude-lab.js
-window.initMagnitudeLab = function (containerId, toggleBtnId, statusTextId) {
-  console.log("Initializing 3D Magnitude Comparison Lab...");
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("mag-compare-form");
+  const observerInput = document.getElementById("observer-input");
+  const viewingInput = document.getElementById("viewing-input");
+  const btnApparent = document.getElementById("btn-apparent");
+  const btnAbsolute = document.getElementById("btn-absolute");
+  const statusText = document.getElementById("lab-status-text");
+  const container = document.getElementById("magnitude-canvas-container");
 
-  const container = document.getElementById(containerId);
-  const toggleBtn = document.getElementById(toggleBtnId);
-  const statusText = document.getElementById(statusTextId);
-  if (!container) return;
-
-  container.innerHTML = "";
+  if (!container || !form) return;
 
   const width = container.clientWidth || 800;
-  const height = container.clientHeight || 400;
+  const height = container.clientHeight || 420;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x000011); // Matches solar-system.js
+  scene.background = new THREE.Color(0x000011);
 
   const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 2000);
-  camera.position.set(0, 14, 26);
-  camera.lookAt(0, 0, 0);
+  camera.position.set(0, 16, 28);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(window.devicePixelRatio);
   container.appendChild(renderer.domElement);
 
-  // Camera controls (same pattern as solar-system.js)
   let controls;
   if (typeof THREE.OrbitControls !== "undefined") {
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.minDistance = 5;
-    controls.maxDistance = 120;
   }
 
-  // Lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-  scene.add(ambientLight);
-  const centerLight = new THREE.PointLight(0xffffff, 1.5, 200);
-  scene.add(centerLight);
+  // Observer Marker at Center (0, 0, 0)
+  const observerMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 24, 24),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+  );
+  scene.add(observerMesh);
 
-  // Background Starfield (adapted from solar-system.js)
-  function createBackgroundStars() {
-    const starCount = 4000;
-    const positions = new Float32Array(starCount * 3);
-    const colors = new Float32Array(starCount * 3);
-
-    for (let i = 0; i < starCount; i++) {
-      const r = 400 + Math.random() * 50;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
-
-      const brightness = 0.7 + Math.random() * 0.3;
-      colors[i * 3] = brightness;
-      colors[i * 3 + 1] = brightness;
-      colors[i * 3 + 2] = 1.0;
-    }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 0.8,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-    });
-    scene.add(new THREE.Points(geo, mat));
-  }
-  createBackgroundStars();
-
-  // Observer (Earth / Sun reference point at center)
-  const observerGeo = new THREE.SphereGeometry(0.6, 24, 24);
-  const observerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-  const observer = new THREE.Mesh(observerGeo, observerMat);
-  scene.add(observer);
-
-  // 10-Parsec Standard Ring (radius = 10 units)
-  const ringGeo = new THREE.RingGeometry(9.9, 10.1, 64);
-  const ringMat = new THREE.MeshBasicMaterial({
-    color: 0x38bdf8,
-    side: THREE.DoubleSide,
-    transparent: true,
-    opacity: 0.5,
-  });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
+  // 10-Parsec Reference Ring (radius = 10 units)
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(9.9, 10.1, 64),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+  );
   ring.rotation.x = Math.PI / 2;
   scene.add(ring);
 
-  // Real Star Catalog Data: Apparent (m), Absolute (M), Distance in parsecs (d)
-  const starsData = [
-    { name: "Sirius", m: -1.46, M: 1.42, d: 2.64, angle: 0.4, color: 0xa5f3fc },
-    { name: "Proxima Centauri", m: 11.13, M: 15.60, d: 1.30, angle: 2.1, color: 0xf87171 },
-    { name: "Betelgeuse", m: 0.42, M: -5.85, d: 168.0, angle: 3.8, color: 0xfb923c },
-    { name: "Rigel", m: 0.13, M: -7.84, d: 260.0, angle: 5.2, color: 0x60a5fa },
-  ];
+  let activeStarMeshes = [];
+  let isAbsoluteMode = false;
 
-  const starMeshes = starsData.map((star) => {
-    const apparentDist = Math.log10(star.d + 1) * 10;
-    const geo = new THREE.SphereGeometry(1, 32, 32);
-    const mat = new THREE.MeshBasicMaterial({ color: star.color });
-    const mesh = new THREE.Mesh(geo, mat);
+  function renderStarsIn3D(starsList) {
+    activeStarMeshes.forEach((s) => scene.remove(s.mesh));
+    activeStarMeshes = [];
 
-    mesh.position.set(
-      Math.cos(star.angle) * apparentDist,
-      0,
-      Math.sin(star.angle) * apparentDist
-    );
+    starsList.forEach((star) => {
+      const len = Math.sqrt(star.dx * star.dx + star.dy * star.dy + star.dz * star.dz) || 1;
+      const ux = star.dx / len;
+      const uy = star.dy / len;
+      const uz = star.dz / len;
 
-    const appScale = Math.max(0.25, (6 - star.m) * 0.25);
-    mesh.scale.setScalar(appScale);
-    mesh.userData = star;
+      const visualAppDist = Math.log10(star.distance_pc + 1) * 10;
 
-    scene.add(mesh);
-    return { ...star, mesh, apparentDist, currentDist: apparentDist, currentScale: appScale };
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 32, 32),
+        new THREE.MeshBasicMaterial({ color: star.color || 0xffffff })
+      );
+
+      mesh.position.set(ux * visualAppDist, uy * visualAppDist, uz * visualAppDist);
+      const appScale = Math.max(0.25, (6 - star.apparent_m) * 0.25);
+      mesh.scale.setScalar(appScale);
+      mesh.userData = star;
+      scene.add(mesh);
+
+      activeStarMeshes.push({
+        ...star,
+        mesh,
+        ux, uy, uz,
+        visualAppDist,
+        currentDist: visualAppDist,
+        currentScale: appScale,
+      });
+    });
+  }
+
+  btnApparent.addEventListener("click", () => {
+    isAbsoluteMode = false;
+    statusText.innerHTML = "<strong>Apparent Mode:</strong> True 3D coordinates & brightness as seen from <b>" + (observerInput.value || "Observer") + "</b>.";
   });
 
-  // Click any star to inspect its Distance Modulus math (adapted from solar-system.js)
+  btnAbsolute.addEventListener("click", () => {
+    isAbsoluteMode = true;
+    statusText.innerHTML = "<strong>Absolute Mode (10 pc):</strong> All observed objects placed at <b>10 parsecs</b> from <b>" + (observerInput.value || "Observer") + "</b>.";
+  });
+
+  // Click any star in 3D to see its exact numbers
   const raycaster = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
-  renderer.domElement.addEventListener("click", (event) => {
+  renderer.domElement.addEventListener("click", (e) => {
     const rect = renderer.domElement.getBoundingClientRect();
-    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
-    const hits = raycaster.intersectObjects(starMeshes.map((s) => s.mesh));
-    if (hits.length > 0 && statusText) {
+    const hits = raycaster.intersectObjects(activeStarMeshes.map((s) => s.mesh));
+    if (hits.length > 0) {
       const s = hits[0].object.userData;
-      const modulus = (s.m - s.M).toFixed(2);
-      statusText.innerHTML = `<strong>Selected Star: ${s.name}</strong> | Distance (d) = <b>${s.d} pc</b> | Apparent (m) = <b>${s.m}</b> | Absolute (M) = <b>${s.M}</b> | Distance Modulus (m - M) = <b>${modulus}</b>`;
+      statusText.innerHTML = `<strong>${s.name}</strong> | Distance: <b>${s.distance_pc} pc</b> | Apparent (m): <b>${s.apparent_m}</b> | Absolute (M): <b>${s.absolute_M}</b>`;
     }
   });
 
-  let isAbsoluteMode = false;
-  if (toggleBtn) {
-    toggleBtn.onclick = () => {
-      isAbsoluteMode = !isAbsoluteMode;
-      toggleBtn.textContent = isAbsoluteMode
-        ? "Mode: ABSOLUTE Magnitude (All at 10 pc) — Click for Apparent"
-        : "Mode: APPARENT Magnitude (True Distance) — Click for 10 pc";
-      if (statusText) {
-        statusText.innerHTML = isAbsoluteMode
-          ? "<strong>10-Parsec Ring Active:</strong> All stars moved to <b>10 pc</b>! Notice how <b>Rigel (M = -7.84)</b> and <b>Betelgeuse (M = -5.85)</b> now dwarf <b>Sirius (M = +1.42)</b>."
-          : "<strong>Earth View:</strong> <b>Sirius (m = -1.46)</b> looks brightest because it is only 2.64 pc away. Click any star to inspect its formula!";
-      }
-    };
-  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const observer = observerInput.value.trim();
+    const objects = viewingInput.value.trim();
+    if (!observer || !objects) return;
 
-  window.addEventListener("resize", () => {
-    if (!container.clientWidth) return;
-    camera.aspect = container.clientWidth / container.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    statusText.textContent = `Fetching 3D coordinates for ${objects} from ${observer}...`;
+    const API_URL = "https://" + "space-portal." + "onrender.com" + "/api/magnitude-compare";
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ observer, objects }),
+      });
+      const data = await res.json();
+      if (data.error) {
+        statusText.textContent = data.error;
+        return;
+      }
+      renderStarsIn3D(data.stars);
+      statusText.innerHTML = `Loaded <b>${data.stars.length}</b> object(s) observed from <b>${data.observer}</b>. Click a star or toggle Apparent / Absolute (10 pc).`;
+    } catch (err) {
+      statusText.textContent = "Backend waking up or unreachable—try clicking Generate again in 10 seconds.";
+    }
   });
 
   function animate() {
     requestAnimationFrame(animate);
-
-    starMeshes.forEach((s) => {
-      const goalDist = isAbsoluteMode ? 10.0 : s.apparentDist;
+    activeStarMeshes.forEach((s) => {
+      const goalDist = isAbsoluteMode ? 10.0 : s.visualAppDist;
       const goalScale = isAbsoluteMode
-        ? Math.max(0.2, (8 - s.M) * 0.22)
-        : Math.max(0.25, (6 - s.m) * 0.25);
+        ? Math.max(0.2, (8 - s.absolute_M) * 0.22)
+        : Math.max(0.25, (6 - s.apparent_m) * 0.25);
 
       s.currentDist += (goalDist - s.currentDist) * 0.08;
       s.currentScale += (goalScale - s.currentScale) * 0.08;
 
-      s.mesh.position.x = Math.cos(s.angle) * s.currentDist;
-      s.mesh.position.z = Math.sin(s.angle) * s.currentDist;
+      s.mesh.position.set(s.ux * s.currentDist, s.uy * s.currentDist, s.uz * s.currentDist);
       s.mesh.scale.setScalar(s.currentScale);
     });
-
     if (controls) controls.update();
     renderer.render(scene, camera);
   }
   animate();
-
-  window.magnitudeLabScene = scene;
-};
+});
